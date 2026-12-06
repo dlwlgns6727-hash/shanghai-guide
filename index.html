@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>📍 상해 3박 4일 Amap 원클릭 런처</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: #F6F3EC;
+    color: #151922;
+    padding: 16px 14px 48px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  header {
+    background: #151922;
+    color: #FFF;
+    padding: 18px 18px 16px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+  }
+  header h1 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+  header p { font-size: 13px; color: #CBD5E1; line-height: 1.45; }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab {
+    background: #FFF;
+    border: 1px solid #DDD5C7;
+    color: #151922;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tab.active { background: #C41E3A; color: #FFF; border-color: #C41E3A; }
+  h2 { font-size: 16px; font-weight: 800; margin: 16px 2px 10px; color: #1B2845; }
+  .list { display: flex; flex-direction: column; gap: 9px; }
+  .card {
+    background: #FFF;
+    border: 1px solid #E5DFD3;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .info { min-width: 0; flex: 1; }
+  .name { font-size: 15px; font-weight: 800; color: #151922; }
+  .note { font-size: 12.5px; color: #525B6C; margin-top: 2px; line-height: 1.35; }
+  .zh { font-size: 12px; color: #1E3A8A; font-weight: 700; margin-top: 4px; word-break: break-all; }
+  .actions { display: flex; flex-direction: column; gap: 5px; shrink: 0; }
+  .btn-go {
+    background: #1E40AF;
+    color: #FFF;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 8px 11px;
+    border-radius: 9px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .btn-cp {
+    background: #F1F5F9;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  #toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #151922;
+    color: #FFF;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>📍 상해 3박 4일 Amap 원클릭 런처</h1>
+    <p><strong>📍 앱 바로열기</strong>를 누르면 고덕지도(高德地图) 앱에서 상해 해당 위치가 바로 찍힙니다. 택시(DiDi) 호출 시엔 <strong>복사</strong>를 누르세요.</p>
+    <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+      <a href="slides.html" style="background:#C41E3A; color:#FFF; text-decoration:none; font-size:12px; font-weight:700; padding:6px 12px; border-radius:8px;">📑 여행 가이드 슬라이드 보기</a>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" onclick="filterSec('all', this)">전체 보기</button>
+    <button class="tab" onclick="filterSec(0, this)">공항·숙소</button>
+    <button class="tab" onclick="filterSec(1, this)">Day 1</button>
+    <button class="tab" onclick="filterSec(2, this)">Day 2</button>
+    <button class="tab" onclick="filterSec(3, this)">Day 3</button>
+    <button class="tab" onclick="filterSec(4, this)">Day 4</button>
+  </div>
+
+  
+      <section class="sec" data-sec="0">
+        <h2>🚇 공항 · 숙소 거점</h2>
+        <div class="list">
+        <div class="card">
+          <div class="info">
+            <div class="name">푸동 국제공항 (PVG)</div>
+            <div class="note">시내까지 디디 50분 / 마그레브+2호선 40분</div>
+            <div class="zh">上海浦东国际机场</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('上海浦东国际机场')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('上海浦东国际机场')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">홍차오 국제공항 (SHA)</div>
+            <div class="note">시내까지 지하철 2호선/디디 30~40분</div>
+            <div class="zh">上海虹桥国际机场</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('上海虹桥国际机场')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('上海虹桥国际机场')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">롱양루역 (마그레브 환승)</div>
+            <div class="note">푸동공항 자기부상열차 종점</div>
+            <div class="zh">龙阳路地铁站</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('龙阳路地铁站')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('龙阳路地铁站')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">난징동루역 (추천 숙소 1순위)</div>
+            <div class="note">2·10호선 환승 · 와이탄 도보 10분</div>
+            <div class="zh">南京东路地铁站</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('南京东路地铁站')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('南京东路地铁站')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">인민광장역 (추천 숙소)</div>
+            <div class="note">1·2·8호선 시내 중심 허브</div>
+            <div class="zh">人民广场地铁站</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('人民广场地铁站')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('人民广场地铁站')">복사</button>
+          </div>
+        </div></div>
+      </section>
+      <section class="sec" data-sec="1">
+        <h2>📅 Day 1 (12/11 금) · 난징동루 · 예원 · 와이탄</h2>
+        <div class="list">
+        <div class="card">
+          <div class="info">
+            <div class="name">난징동루 보행가</div>
+            <div class="note">14:00 · 상해 대표 쇼핑 거리</div>
+            <div class="zh">南京路步行街</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('南京路步行街')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('南京路步行街')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">팝마트 글로벌 플래그십</div>
+            <div class="note">라부부·몰리 피규어 성지</div>
+            <div class="zh">泡泡玛特全球旗舰店(宏伊国际广场店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('泡泡玛特全球旗舰店(宏伊国际广场店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('泡泡玛特全球旗舰店(宏伊国际广场店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">미니소랜드 글로벌 1호점</div>
+            <div class="note">초대형 캐릭터 굿즈샵</div>
+            <div class="zh">MINISO LAND全球壹号店</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('MINISO LAND全球壹号店')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('MINISO LAND全球壹号店')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">M&M 월드 상하이</div>
+            <div class="note">스마오광장 1층</div>
+            <div class="zh">M&M's豆巧克力世界(上海世茂广场店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('M&M's豆巧克力世界(上海世茂广场店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('M&M's豆巧克力世界(上海世茂广场店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">홀리랜드 (래플즈시티점)</div>
+            <div class="note">반숙 치즈케이크(半熟芝士)</div>
+            <div class="zh">好利来(上海来福士广场店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('好利来(上海来福士广场店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('好利来(上海来福士广场店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">예원 (전통 정원)</div>
+            <div class="note">16:00 전 입장 추천</div>
+            <div class="zh">豫园</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('豫园')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('豫园')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">예원 상성 (야경 점등)</div>
+            <div class="note">17:30~18:00 황금 야경 점등</div>
+            <div class="zh">豫园商城</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('豫园商城')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('豫园商城')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">남상만두 본점</div>
+            <div class="note">샤오롱바오·게살 빨대만두</div>
+            <div class="zh">南翔馒头店(豫园店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('南翔馒头店(豫园店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('南翔馒头店(豫园店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">와이탄 전망 산책로</div>
+            <div class="note">18:00~22:00 동방명주 야경</div>
+            <div class="zh">外滩观景平台</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('外滩观景平台')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('外滩观景平台')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">북와이탄 빈장녹지</div>
+            <div class="note">인파 적은 와이탄 야경 인생샷 명당</div>
+            <div class="zh">北外滩滨江绿地</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('北外滩滨江绿地')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('北外滩滨江绿地')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">헌지우이치엔 양꼬치 (제일백화점)</div>
+            <div class="note">저녁 1순위 · 18시경 원격 대기 필수</div>
+            <div class="zh">很久以前羊肉串(第一百货店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('很久以前羊肉串(第一百货店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('很久以前羊肉串(第一百货店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">페이다추 (고기 고추 볶음)</div>
+            <div class="note">현지 가정식 밥도둑 · 辣椒炒肉 필수!</div>
+            <div class="zh">费大厨辣椒炒肉</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('费大厨辣椒炒肉')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('费大厨辣椒炒肉')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">그랜드마더 (와이포지아)</div>
+            <div class="note">가성비 상해 본방요리·동파육</div>
+            <div class="zh">外婆家(南京东路店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('外婆家(南京东路店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('外婆家(南京东路店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">라오지스 (미슐랭 본방요리)</div>
+            <div class="note">홍샤오러우·게살두부</div>
+            <div class="zh">老吉士酒家(天平路店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('老吉士酒家(天平路店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('老吉士酒家(天平路店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">패왕차희 (CHAGEE)</div>
+            <div class="note">백아절현(伯牙绝弦) 밀크티</div>
+            <div class="zh">霸王茶姬</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('霸王茶姬')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('霸王茶姬')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">헤이티 (HEYTEA)</div>
+            <div class="note">치즈 포도티(多肉葡萄)</div>
+            <div class="zh">喜茶</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('喜茶')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('喜茶')">복사</button>
+          </div>
+        </div></div>
+      </section>
+      <section class="sec" data-sec="2">
+        <h2>📅 Day 2 (12/12 토) · 프랑스 조계지 · 신천지 · 훠궈</h2>
+        <div class="list">
+        <div class="card">
+          <div class="info">
+            <div class="name">우캉맨션 (무강대루)</div>
+            <div class="note">10:00 · 오전 순광 포토스팟</div>
+            <div class="zh">武康大楼</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('武康大楼')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('武康大楼')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">우캉루 가로수길</div>
+            <div class="note">우캉맨션→안푸루 도보 산책</div>
+            <div class="zh">武康路</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('武康路')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('武康路')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">안푸루 핫플 거리</div>
+            <div class="note">11:00 · 상해 MZ 편집숍 성지</div>
+            <div class="zh">安福路</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('安福路')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('安福路')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">하메이 (HARMAY)</div>
+            <div class="note">창고형 뷰티·향수 편집숍</div>
+            <div class="zh">话梅HARMAY(安福路店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('话梅HARMAY(安福路店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('话梅HARMAY(安福路店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">브랜디 멜빌 (BM)</div>
+            <div class="note">안푸루 대표 패션 핫플</div>
+            <div class="zh">Brandy Melville(安福路店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('Brandy Melville(安福路店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('Brandy Melville(安福路店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">13DE MARZO (곰돌이 카페)</div>
+            <div class="note">컵에 곰돌이 인형 카페</div>
+            <div class="zh">13DE MARZO(安福路店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('13DE MARZO(安福路店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('13DE MARZO(安福路店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">아폴리 이타베이커리</div>
+            <div class="note">줄 서는 감성 빵집</div>
+            <div class="zh">Apoli Itabakery(安福路店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('Apoli Itabakery(安福路店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('Apoli Itabakery(安福路店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">버터풀앤크리머러스 (신천지)</div>
+            <div class="note">크루아상·웰링턴 인기</div>
+            <div class="zh">Butterful & Creamorous黄油与面包(新天地店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('Butterful & Creamorous黄油与面包(新天地店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('Butterful & Creamorous黄油与面包(新天地店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">점도덕 딤섬 (환위후이점)</div>
+            <div class="note">13:00 · 홍미창펀·하가우 필수</div>
+            <div class="zh">点都德(环宇荟店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('点都德(环宇荟店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('点都德(环宇荟店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">아모모수작 (신천지점)</div>
+            <div class="note">타로 모찌 밀크티 (위챗 선주문)</div>
+            <div class="zh">阿嬷手作(新天地店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('阿嬷手作(新天地店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('阿嬷手作(新天地店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">대한민국 임시정부 청사</div>
+            <div class="note">15:00 · 16:30 입장 마감 주의</div>
+            <div class="zh">大韩民国临时政府旧址</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('大韩民国临时政府旧址')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('大韩民国临时政府旧址')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">상하이 신천지</div>
+            <div class="note">12월 크리스마스 트리 & 마켓</div>
+            <div class="zh">上海新天地</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('上海新天地')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('上海新天地')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">티엔즈팡 (예술 골목)</div>
+            <div class="note">기념품·골목 구경 (선택)</div>
+            <div class="zh">田子坊</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('田子坊')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('田子坊')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">징안사 (정안사 야경)</div>
+            <div class="note">18:30 · 도심 황금 사원 야경</div>
+            <div class="zh">静安寺</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('静安寺')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('静安寺')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">까오라오지우 훠궈</div>
+            <div class="note">마라(微辣)+토마토 반반탕</div>
+            <div class="zh">高老九火锅(南京东路店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('高老九火锅(南京东路店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('高老九火锅(南京东路店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">하이디라오 훠궈</div>
+            <div class="note">새벽 영업 · 서비스 최강</div>
+            <div class="zh">海底捞火锅(南京东路店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('海底捞火锅(南京东路店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('海底捞火锅(南京东路店)')">복사</button>
+          </div>
+        </div></div>
+      </section>
+      <section class="sec" data-sec="3">
+        <h2>📅 Day 3 (12/13 일) · 주가각 · 푸동 · 화이하이중루</h2>
+        <div class="list">
+        <div class="card">
+          <div class="info">
+            <div class="name">주가각 고진 수향마을</div>
+            <div class="note">09:30 · 디디 1시간 / 17호선</div>
+            <div class="zh">朱家角古镇景区</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('朱家角古镇景区')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('朱家角古镇景区')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">방생교 (주가각 돌다리)</div>
+            <div class="note">주가각 핵심 포토스팟 & 나룻배</div>
+            <div class="zh">放生桥</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('放生桥')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('放生桥')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">천안천수 (공중정원)</div>
+            <div class="note">14:30 · 강 건너편 뷰 베스트</div>
+            <div class="zh">天安千树</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('天安千树')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('天安千树')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">상하이타워 118층 전망대</div>
+            <div class="note">15:40 · 중국 최고층 파노라마</div>
+            <div class="zh">上海中心大厦上海之巅观光厅</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('上海中心大厦上海之巅观光厅')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('上海中心大厦上海之巅观光厅')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">동방명주 타워</div>
+            <div class="note">푸동 랜드마크 전망대</div>
+            <div class="zh">东方明珠广播电视塔</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('东方明珠广播电视塔')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('东方明珠广播电视塔')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">HAUS NOWHERE (화이하이)</div>
+            <div class="note">17:30 · 젠틀몬스터·누데이크</div>
+            <div class="zh">HAUS NOWHERE(上海淮海中路店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('HAUS NOWHERE(上海淮海中路店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('HAUS NOWHERE(上海淮海中路店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">송몽 (Songmont)</div>
+            <div class="note">중국 인기 디자이너 가방</div>
+            <div class="zh">Songmont山下有松(淮海中路店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('Songmont山下有松(淮海中路店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('Songmont山下有松(淮海中路店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">TX 화이하이</div>
+            <div class="note">MZ 트렌드 편집숍 복합몰</div>
+            <div class="zh">TX淮海年轻力中心</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('TX淮海年轻力中心')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('TX淮海年轻力中心')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">셰싼바오 게살국수</div>
+            <div class="note">19:30 · 게살 비빔면(蟹黄金捞面)</div>
+            <div class="zh">蟹叁宝(南京东路店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('蟹叁宝(南京东路店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('蟹叁宝(南京东路店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">Flair 루프탑 바 (리츠칼튼 58층)</div>
+            <div class="note">동방명주 코앞 야경 칵테일</div>
+            <div class="zh">Flair顶层餐厅酒吧(上海浦东丽思卡尔顿酒店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('Flair顶层餐厅酒吧(上海浦东丽思卡尔顿酒店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('Flair顶层餐厅酒吧(上海浦东丽思卡尔顿酒店)')">복사</button>
+          </div>
+        </div></div>
+      </section>
+      <section class="sec" data-sec="4">
+        <h2>📅 Day 4 (12/14 월) · 로컬 아침 · 마트 털이</h2>
+        <div class="list">
+        <div class="card">
+          <div class="info">
+            <div class="name">따후춘 성젠바오 (본점)</div>
+            <div class="note">09:00 · 미슐랭 빕구르망 성젠바오</div>
+            <div class="zh">大壶春(四川中路店)</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('大壶春(四川中路店)')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('大壶春(四川中路店)')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">양스덤플링 (샤오양셩지엔)</div>
+            <div class="note">육즙 폭발 성젠바오 체인</div>
+            <div class="zh">小杨生煎</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('小杨生煎')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('小杨生煎')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">허마센셩 (Hema Fresh)</div>
+            <div class="note">10:30 · 프리미엄 마트 기념품</div>
+            <div class="zh">盒马鲜生</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('盒马鲜生')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('盒马鲜生')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">알디 (ALDI)</div>
+            <div class="note">가성비 마트 · 간식/티백</div>
+            <div class="zh">ALDI奥乐齐</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('ALDI奥乐齐')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('ALDI奥乐齐')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">RT마트 (따룬파)</div>
+            <div class="note">대형 마트 · 감자칩/훠궈소스</div>
+            <div class="zh">大润发</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('大润发')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('大润发')">복사</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="info">
+            <div class="name">스타벅스 리저브 로스터리</div>
+            <div class="note">여유 시 추천 · 상해 한정 텀블러</div>
+            <div class="zh">星巴克臻选上海烘焙工坊</div>
+          </div>
+          <div class="actions">
+            <button class="btn-go" onclick="openAmap('星巴克臻选上海烘焙工坊')">📍 앱 바로열기</button>
+            <button class="btn-cp" onclick="copyText('星巴克臻选上海烘焙工坊')">복사</button>
+          </div>
+        </div></div>
+      </section>
+
+  <div id="toast">복사되었습니다!</div>
+  <script>
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(navigator.userAgent);
+
+    function openAmap(keyword) {
+      const q = encodeURIComponent(keyword);
+      const webUrl = `https://uri.amap.com/search?keyword=${q}&city=310000&view=map&src=shanghai_guide&callnative=1`;
+      if (isIOS) {
+        window.location.href = `iosamap://poi?sourceApplication=shanghai&name=${q}&dev=0`;
+      } else if (isAndroid) {
+        window.location.href = `intent://poi?sourceApplication=shanghai&keywords=${q}&dev=0#Intent;scheme=androidamap;package=com.autonavi.minimap;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
+      } else {
+        window.open(webUrl, '_blank', 'noopener');
+      }
+    }
+
+    function filterSec(target, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.sec').forEach(s => {
+        s.style.display = (target === 'all' || Number(s.dataset.sec) === target) ? 'block' : 'none';
+      });
+    }
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => {
+        const t = document.getElementById('toast');
+        t.textContent = '📋 복사됨: ' + txt;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 1500);
+      });
+    }
+  </script>
+</body>
+</html>

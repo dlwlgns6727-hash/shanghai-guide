@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026 상해 3박 4일 완전 초보 정복 가이드 (12/11~12/14)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@500;700&display=swap');
+
+  :root {
+    --bg: #F6F3EC;
+    --surface: #FFFFFF;
+    --surface-soft: #FAF8F4;
+    --ink: #151922;
+    --ink-muted: #525B6C;
+    --crimson: #C41E3A;
+    --crimson-soft: #FCECEF;
+    --gold: #B8862D;
+    --gold-soft: #FBF4E4;
+    --teal: #0F6A6B;
+    --teal-soft: #E8F4F4;
+    --navy: #1B2845;
+    --border: #E5DFD3;
+    --shadow: 0 18px 48px rgba(21, 25, 34, 0.10);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #12151C;
+    color: var(--ink);
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans SC', -apple-system, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Stage wrapper for 16:9 presentation */
+  #stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .deck {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    transform-origin: center center;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 720px;
+    background: var(--bg);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 44px 56px 56px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .slide.active {
+    display: flex;
+    animation: fadeIn 0.28s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cover Slide */
+  .slide.cover {
+    background: linear-gradient(135deg, #121826 0%, #1F2A44 55%, #5C1425 100%);
+    color: #FFFFFF;
+    justify-content: space-between;
+    padding: 58px 68px;
+  }
+
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #F6D58E;
+    width: fit-content;
+  }
+
+  .cover h1 {
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    margin-top: 24px;
+  }
+
+  .cover h1 span {
+    color: #F6D58E;
+  }
+
+  .cover-sub {
+    font-size: 22px;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.82);
+    margin-top: 20px;
+    max-width: 820px;
+  }
+
+  .cover-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .cover-pill {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #FFFFFF;
+  }
+
+  .cover-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(255,255,255,0.16);
+    padding-top: 20px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* Standard Slide Header */
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    flex-shrink: 0;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 4px;
+  }
+
+  .slide-title {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .slide-tag {
+    background: var(--crimson-soft);
+    color: var(--crimson);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* Layout helpers */
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; min-height: 0; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; flex: 1; min-height: 0; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; flex: 1; min-height: 0; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 4px 16px rgba(21,25,34,0.03);
+  }
+
+  .card.accent-crimson { border-top: 4px solid var(--crimson); }
+  .card.accent-gold { border-top: 4px solid var(--gold); }
+  .card.accent-teal { border-top: 4px solid var(--teal); }
+  .card.accent-navy { border-top: 4px solid var(--navy); }
+
+  .card-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-sub {
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.48;
+  }
+
+  .list li {
+    position: relative;
+    padding-left: 16px;
+  }
+
+  .list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--crimson);
+    font-weight: 900;
+  }
+
+  /* Amap copyable chip */
+  .amap {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #EEF2FF;
+    color: #1E3A8A;
+    border: 1px solid #C7D2FE;
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    vertical-align: middle;
+  }
+
+  .amap:hover {
+    background: #DBEAFE;
+    border-color: #60A5FA;
+  }
+
+  .amap::before {
+    content: "📍";
+    font-size: 11px;
+  }
+
+  .zh {
+    font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    font-weight: 700;
+    color: var(--crimson);
+  }
+
+  /* Timeline rows */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .tl-row {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 16px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 18px;
+  }
+
+  .tl-time {
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+    padding: 7px 10px;
+    border-radius: 9px;
+  }
+
+  .tl-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tl-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .tl-desc {
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  /* Info banner */
+  .banner {
+    background: var(--gold-soft);
+    border: 1px solid #EBD7A7;
+    border-left: 5px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 14.5px;
+    color: #4A3510;
+    line-height: 1.48;
+    flex-shrink: 0;
+  }
+
+  .banner.crimson {
+    background: var(--crimson-soft);
+    border-color: #F3C4CC;
+    border-left-color: var(--crimson);
+    color: #5C1220;
+  }
+
+  .banner.teal {
+    background: var(--teal-soft);
+    border-color: #B9DFDF;
+    border-left-color: var(--teal);
+    color: #0D4445;
+  }
+
+  /* Menu badges */
+  .menu-box {
+    background: var(--surface-soft);
+    border: 1px dashed #D6CEBE;
+    border-radius: 11px;
+    padding: 10px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .menu-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .menu-item {
+    font-size: 14px;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+
+  /* Step flow */
+  .step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--crimson);
+    color: #FFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* Slide footer */
+  .slide-footer {
+    position: absolute;
+    left: 56px;
+    right: 56px;
+    bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: #8A92A3;
+  }
+
+  /* Controls overlay */
+  #controls {
+    position: fixed;
+    bottom: 18px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(18, 21, 28, 0.85);
+    backdrop-filter: blur(8px);
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.14);
+    z-index: 100;
+  }
+
+  #controls button {
+    background: rgba(255,255,255,0.12);
+    color: #FFF;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  #controls button:hover {
+    background: rgba(255,255,255,0.25);
+  }
+
+  #counter {
+    color: #E5E7EB;
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 54px;
+    text-align: center;
+  }
+
+  #progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: var(--crimson);
+    transition: width 0.25s ease;
+    z-index: 100;
+  }
+
+  /* Toast notification for Amap copy */
+  #toast {
+    position: fixed;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: #151922;
+    color: #FFF;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 200;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Grid overview mode */
+  body.overview #stage {
+    position: static;
+    display: block;
+    overflow-y: auto;
+    height: 100vh;
+    padding: 30px;
+  }
+  body.overview .deck {
+    width: 100%;
+    height: auto;
+    transform: none !important;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+  }
+  body.overview .slide {
+    position: relative;
+    display: flex !important;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    padding: 20px;
+    cursor: pointer;
+    overflow: hidden;
+    font-size: 0.55em;
+  }
+
+  @media print {
+    html, body { background: #FFF; overflow: visible; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    #controls, #progress-bar, #toast { display: none !important; }
+    .deck { width: auto; height: auto; transform: none !important; }
+    .slide {
+      position: relative;
+      display: flex !important;
+      page-break-after: always;
+      box-shadow: none;
+      border-radius: 0;
+      margin: 0 auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<div id="toast">복사되었습니다!</div>
+
+<div id="stage">
+<div class="deck" id="deck">
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide cover active">
+    <div>
+      <div class="cover-badge">🇨🇳 SHANGHAI COMPLETE BEGINNER GUIDE · 2026.12.11(금) – 12.14(월)</div>
+      <h1>중국 여행 완전 초보의<br /><span>상해 3박 4일</span> 완벽 정복</h1>
+      <p class="cover-sub">
+        입국 절차 · 필수 앱 · 12월 겨울 준비물 · 핵심 동선 · 실패 없는 맛집 &amp; 메뉴 추천까지<br />
+        인기 상해 브이로그 50편 핵심만 압축한 실전 가이드 (디즈니랜드 제외 · 알짜 코스)
+      </p>
+      <div class="cover-pills">
+        <div class="cover-pill">🛂 무비자 입국 &amp; 앱 세팅</div>
+        <div class="cover-pill">🗺️ Amap 클릭 복사 지원</div>
+        <div class="cover-pill">🥟 맛집 &amp; 중국어 메뉴 추천</div>
+        <div class="cover-pill">🎄 12월 크리스마스 시즌 팁</div>
+      </div>
+    </div>
+    <div class="cover-footer">
+      <div>📌 슬라이드 내 파란색 <strong>📍중국어 뱃지</strong>를 클릭하면 고덕지도(Amap) 검색어가 자동 복사됩니다.</div>
+      <div>키보드 ← / → 이동 · G 전체보기 · F 전체화면</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PREP & WEATHER -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Chapter 01 · 출발 전 필수 준비</div>
+        <h2 class="slide-title">준비물 · 12월 날씨 · 숙소 위치 한 방 정리</h2>
+      </div>
+      <div class="slide-tag">출국 D-7 체크</div>
+    </div>
+    <div class="content">
+      <div class="grid-3">
+        <div class="card accent-crimson">
+          <div class="card-title">🎒 필수 준비물</div>
+          <ul class="list">
+            <li><strong>여권 (유효기간 6개월+)</strong>: 한국인 <strong>무비자 입국</strong> 가능 (비자 발급 불필요)</li>
+            <li><strong>해외결제 카드 2장+</strong>: 트래블월렛·트래블로그 등 (알리페이·위챗 연동용)</li>
+            <li><strong>eSIM / 로밍</strong>: <strong>홍콩·마카오 경유 eSIM</strong> 추천 (별도 VPN 없이 카톡·인스타·유튜브 OK)</li>
+            <li><strong>보조배터리 주의</strong>: 기내 반입 필수 + 중국 보안검색 규정상 <strong>CCC 인증 마크</strong> 확인 권장</li>
+            <li><strong>현금 소액</strong>: 비상용 200~300위안 정도면 충분 (99% QR 결제)</li>
+          </ul>
+        </div>
+        <div class="card accent-teal">
+          <div class="card-title">❄️ 12월 중순 상해 날씨</div>
+          <ul class="list">
+            <li><strong>평균 기온</strong>: 최저 3~5°C / 최고 10~13°C</li>
+            <li><strong>체감 온도 주의</strong>: 기온은 서울보다 높지만 <strong>습하고 와이탄 강바람</strong>이 매서워 훨씬 춥게 느껴짐</li>
+            <li><strong>추천 옷차림</strong>: 롱코트 또는 경량 패딩 + 히트텍/니트 레이어드 + 목도리·장갑</li>
+            <li><strong>야경 필수템</strong>: <strong>핫팩</strong> (예원·와이탄 야경 촬영 시 손 시림 방지)</li>
+            <li><strong>시즌 보너스</strong>: 신천지·안푸루·와이탄 원 <strong>크리스마스 트리 &amp; 마켓</strong> 절정기!</li>
+          </ul>
+        </div>
+        <div class="card accent-gold">
+          <div class="card-title">🏨 초보 추천 숙소 구역</div>
+          <ul class="list">
+            <li><strong>1순위: 난징동루 / 인민광장</strong><br />
+              지하철 2호선(푸동·홍차오 공항 직결), 와이탄 도보 10분, 맛집 밀집 → <strong>3박 4일 최강 효율</strong><br />
+              <span class="amap" data-copy="南京东路地铁站">南京东路地铁站</span>
+            </li>
+            <li><strong>2순위: 신천지 / 화이하이중루</strong><br />
+              세련된 감성 호텔·카페·편집숍 중심, 깔끔한 치안과 분위기 선호 시 추천<br />
+              <span class="amap" data-copy="一大会址·新天地地铁站">一大会址·新天地</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="banner">
+        💡 <strong>완전 초보 핵심 팁</strong>: 중국은 현금·실물 카드보다 <strong>QR 결제(알리페이/위챗페이)</strong>가 기본입니다. 출국 전 한국에서 앱 설치와 여권 실명 인증까지 반드시 끝내고 비행기에 타세요!
+      </div>
+    </div>
+    <div class="slide-footer"><span>상해 3박 4일 완전 초보 정복 가이드</span><span>2 / 14</span></div>
+  </section>
+
+  <!-- SLIDE 3: ESSENTIAL APPS -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Chapter 02 · 중국 생존 앱</div>
+        <h2 class="slide-title">출국 전 한국에서 꼭 깔아야 할 필수 앱 5종</h2>
+      </div>
+      <div class="slide-tag">인증까지 완료 필수</div>
+    </div>
+    <div class="content">
+      <div class="grid-5">
+        <div class="card accent-crimson">
+          <div class="card-title">1. 알리페이</div>
+          <div class="card-sub"><strong>Alipay (支付宝)</strong><br />가장 중요한 만능 앱</div>
+          <ul class="list">
+            <li>여권 실명인증 + 해외카드 2장 등록</li>
+            <li><strong>Transport</strong>에서 상하이 지하철 QR 활성화</li>
+            <li>내부 <strong>DiDi 미니앱</strong>으로 택시 호출·결제</li>
+          </ul>
+        </div>
+        <div class="card accent-teal">
+          <div class="card-title">2. 위챗</div>
+          <div class="card-sub"><strong>WeChat (微信)</strong><br />결제 백업 + 식당 주문</div>
+          <ul class="list">
+            <li>일부 맛집·밀크티는 위챗 QR로만 주문/대기</li>
+            <li>알리페이 오류 시 백업 결제수단</li>
+            <li>한국 번호로 가입 후 카드 등록</li>
+          </ul>
+        </div>
+        <div class="card accent-navy">
+          <div class="card-title">3. 고덕지도</div>
+          <div class="card-sub"><strong>Amap (高德地图)</strong><br />중국판 구글맵</div>
+          <ul class="list">
+            <li>구글맵은 중국 내 위치 오차가 큼</li>
+            <li>지하철·도보·출구 번호까지 정확</li>
+            <li>중국어 지명 복사·즐겨찾기 필수</li>
+          </ul>
+        </div>
+        <div class="card accent-gold">
+          <div class="card-title">4. 따종디엔핑</div>
+          <div class="card-sub"><strong>大众点评</strong><br />현지 맛집 평점 앱</div>
+          <ul class="list">
+            <li>식당 영업시간·메뉴 사진 확인</li>
+            <li>실시간 웨이팅 현황 체크</li>
+            <li>번역기 캡처와 함께 메뉴 확인</li>
+          </ul>
+        </div>
+        <div class="card accent-crimson">
+          <div class="card-title">5. 파파고</div>
+          <div class="card-sub"><strong>Papago</strong><br />메뉴판·소통 해결</div>
+          <ul class="list">
+            <li>이미지 번역으로 중문 메뉴판 스캔</li>
+            <li>음성 번역으로 택시·식당 소통</li>
+            <li>중국어 오프라인 팩 사전 다운로드</li>
+          </ul>
+        </div>
+      </div>
+      <div class="banner teal">
+        💳 <strong>결제 수수료 꿀팁</strong>: 알리페이·위챗페이에 해외 카드를 연동할 때 <strong>1회 결제 200위안(약 4만 원) 이하</strong>는 해외 카드 수수료(3%)가 면제됩니다. 큰 금액은 가능하면 나눠 결제하거나 현금/카드 직접 결제를 활용하세요.
+      </div>
+    </div>
+    <div class="slide-footer"><span>상해 3박 4일 완전 초보 정복 가이드</span><span>3 / 14</span></div>
+  </section>
+
+  <!-- SLIDE 4: ARRIVAL & TRANSPORT -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Chapter 03 · 공항 입국 &amp; 시내 이동</div>
+        <h2 class="slide-title">상해 도착 후 입국부터 숙소까지 100% 따라하기</h2>
+      </div>
+      <div class="slide-tag">초보 불안 제로</div>
+    </div>
+    <div class="content">
+      <div class="grid-2">
+        <div class="card accent-navy">
+          <div class="card-title">🛂 공항 입국 절차 4단계</div>
+          <div class="timeline" style="gap: 10px; margin-top: 6px;">
+            <div style="display:flex; gap:12px; align-items:flex-start;">
+              <span class="step-num">1</span>
+              <div><strong>입국신고서 작성</strong><br /><span class="card-sub">기내 배부 종이 또는 공항 내 QR/키오스크로 작성 (숙소 영문 주소·연락처 미리 메모!)</span></div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:flex-start;">
+              <span class="step-num">2</span>
+              <div><strong>외국인 지문 등록 키오스크</strong><br /><span class="card-sub">입국심사대 앞 기계에 여권 스캔 → 양손 지문 등록 후 확인증(OK) 수령</span></div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:flex-start;">
+              <span class="step-num">3</span>
+              <div><strong>입국 심사 (무비자)</strong><br /><span class="card-sub">여권 + 입국신고서 제출 · 왕복 항공권/호텔 바우처 이미지 준비해두면 빠른 통과</span></div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:flex-start;">
+              <span class="step-num">4</span>
+              <div><strong>수하물 수취 &amp; 세관 통과</strong><br /><span class="card-sub">나오자마자 eSIM 데이터 켜고 알리페이·고덕지도 정상 작동 확인!</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card accent-crimson">
+          <div class="card-title">🚄 공항 → 시내 이동법 (푸동 PVG 기준)</div>
+          <ul class="list" style="margin-top: 4px;">
+            <li><strong>방법 A · 디디추싱 (짐 많거나 2인 이상 강추)</strong><br />
+              알리페이 → DiDi 미니앱 호출 → 시내까지 약 50~60분 / 약 150~200위안 (3~4만 원). 공항 내 지정 픽업존(`网约车上客点`) 표지판 따라 이동.</li>
+            <li><strong>방법 B · 마그레브(자기부상열차) + 지하철 2호선</strong><br />
+              시속 300km 체험! 푸동공항 → 롱양루역(8분, 50위안 / 항공권 제시 시 40위안) → 2호선 환승 후 난징동루역까지 총 40분. <span class="amap" data-copy="龙阳路地铁站">龙阳路地铁站</span></li>
+            <li><strong>방법 C · 지하철 2호선 직통 (가성비 최강)</strong><br />
+              난징동루역까지 환승 없이 약 1시간 10분 / 약 7위안(1,400원). 알리페이 QR 태그!</li>
+          </ul>
+          <div class="banner crimson" style="margin-top: auto;">
+            🚨 <strong>절대 주의</strong>: 공항 출구에서 <em>"택시? 디디?"</em> 하며 다가오는 <strong>호객꾼(흑차)</strong>은 100% 바가지입니다. 눈도 마주치지 말고 무조건 앱(DiDi)으로만 부르세요!
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>상해 3박 4일 완전 초보 정복 가이드</span><span>4 / 14</span></div>
+  </section>
+
+  <!-- SLIDE 5: 4-DAY OVERVIEW -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Chapter 04 · 3박 4일 전체 동선</div>
+        <h2 class="slide-title">디즈니랜드 없이 더 알찬 12/11~12/14 핵심 코스</h2>
+      </div>
+      <div class="slide-tag">동선 최적화</div>
+    </div>
+    <div class="content">
+      <div class="grid-4">
+        <div class="card accent-crimson">
+          <div class="card-title">Day 1 · 12/11 (금)</div>
+          <div style="font-size:14px; font-weight:800; color:var(--crimson);">클래식 상해 &amp; 야경</div>
+          <ul class="list">
+            <li>상해 도착 &amp; 숙소 체크인</li>
+            <li>난징동루 보행가 쇼핑 (팝마트·미니소·홀리랜드)</li>
+            <li>예원 정원 &amp; 17:30 점등 야경</li>
+            <li>와이탄 / 북와이탄 스카이라인</li>
+            <li>저녁: 헌지우이치엔 양꼬치</li>
+          </ul>
+        </div>
+        <div class="card accent-gold">
+          <div class="card-title">Day 2 · 12/12 (토)</div>
+          <div style="font-size:14px; font-weight:800; color:var(--gold);">프랑스 조계지 &amp; 핫플</div>
+          <ul class="list">
+            <li>우캉맨션 오전 포토스팟</li>
+            <li>안푸루 편집숍·베이커리 투어</li>
+            <li>점심: 점도덕 딤섬 + 밀크티</li>
+            <li>임시정부 청사 &amp; 신천지 트리</li>
+            <li>티엔즈팡 / 징안사 야경</li>
+            <li>저녁: 훠궈 (까오라오지우)</li>
+          </ul>
+        </div>
+        <div class="card accent-teal">
+          <div class="card-title">Day 3 · 12/13 (일)</div>
+          <div style="font-size:14px; font-weight:800; color:var(--teal);">수향마을 · 푸동 · 쇼핑</div>
+          <ul class="list">
+            <li>주가각 고진 수향마을 &amp; 나룻배</li>
+            <li>천안천수 공중정원 포토스팟</li>
+            <li>루자쭈이 동방명주/상하이타워</li>
+            <li>화이하이중루 MZ 쇼핑 (HAUS NOWHERE·송몽)</li>
+            <li>저녁: 셰싼바오 게살국수</li>
+          </ul>
+        </div>
+        <div class="card accent-navy">
+          <div class="card-title">Day 4 · 12/14 (월)</div>
+          <div style="font-size:14px; font-weight:800; color:var(--navy);">로컬 아침 &amp; 마트 털이</div>
+          <ul class="list">
+            <li>따후춘 성젠바오 / 지엔빙 아침</li>
+            <li>허마센셩·알디·RT마트 기념품</li>
+            <li>홀리랜드 치즈케이크 당일 픽업</li>
+            <li>여유 시 스타벅스 로스터리</li>
+            <li>체크아웃 &amp; 공항 출국</li>
+          </ul>
+        </div>
+      </div>
+      <div class="banner">
+        🗺️ <strong>동선 설계 원칙</strong>: 매일 인접한 구역끼리 묶어 택시·지하철 이동 시간을 최소화했습니다. 1일차(황푸·와이탄) → 2일차(쉬후이·신천지) → 3일차(근교 주가각+푸동+화이하이) → 4일차(시내 마무리).
+      </div>
+    </div>
+    <div class="slide-footer"><span>상해 3박 4일 완전 초보 정복 가이드</span><span>5 / 14</span></div>
+  </section>
+
+  <!-- SLIDE 6: DAY 1 -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Day 1 · 12월 11일 (금요일)</div>
+        <h2 class="slide-title">난징동루 · 예원 점등 · 와이탄 야경 풀코스</h2>
+      </div>
+      <div class="slide-tag">황푸구 집중</div>
+    </div>
+    <div class="content">
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-time">14:00</div>
+          <div class="tl-body">
+            <div class="tl-head">난징동루 보행가 쇼핑 <span class="amap" data-copy="南京路步行街">南京路步行街</span> <span class="amap" data-copy="泡泡玛特全球旗舰店(宏伊国际广场店)">팝마트</span> <span class="amap" data-copy="MINISO LAND全球壹号店">미니소랜드</span></div>
+            <div class="tl-desc">라부부·몰리 피규어(팝마트), 초대형 굿즈샵(미니소랜드), M&amp;M 월드 구경 후 <strong>패왕차희</strong> 밀크티 한 잔!</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">16:30</div>
+          <div class="tl-body">
+            <div class="tl-head">예원 &amp; 예원 상성 야경 점등 <span class="amap" data-copy="豫园">豫园</span> <span class="amap" data-copy="豫园商城">豫园商城</span> <span class="amap" data-copy="南翔馒头店(豫园店)">남상만두</span></div>
+            <div class="tl-desc">16시 이전 정원 입장 → <strong>17:30~18:00 건물 전체 황금 점등</strong> 직관! 1층 테이크아웃으로 남상만두 샤오롱바오·게살 빨대만두 간식.</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">18:30</div>
+          <div class="tl-body">
+            <div class="tl-head">와이탄 &amp; 북와이탄 야경 명당 <span class="amap" data-copy="外滩观景平台">外滩观景平台</span> <span class="amap" data-copy="北外滩滨江绿地">北外滩滨江绿地</span></div>
+            <div class="tl-desc">황푸강 너머 동방명주·상하이타워 스카이라인(점등 18:00~22:00). 사람 적고 깔끔한 인생샷은 <strong>북와이탄</strong> 강력 추천!</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">20:00</div>
+          <div class="tl-body">
+            <div class="tl-head">저녁: 헌지우이치엔 양꼬치 또는 본방요리 <span class="amap" data-copy="很久以前羊肉串(第一百货店)">很久以前(제일백화점)</span> <span class="amap" data-copy="外婆家(南京东路店)">그랜드마더</span></div>
+            <div class="tl-desc">와이탄 보기 전(18시경) 미리 알리페이/위챗 원격 웨이팅 걸어두면 대기 없이 바로 입장 가능!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>상해 3박 4일 완전 초보 정복 가이드</span><span>6 / 14</span></div>
+  </section>
+
+  <!-- SLIDE 7: DAY 2 -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Day 2 · 12월 12일 (토요일)</div>
+        <h2 class="slide-title">프랑스 조계지 시티워크 · 안푸루 · 신천지 · 훠궈</h2>
+      </div>
+      <div class="slide-tag">감성 &amp; MZ 핫플</div>
+    </div>
+    <div class="content">
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-time">10:00</div>
+          <div class="tl-body">
+            <div class="tl-head">우캉맨션 &amp; 우캉루 가로수길 <span class="amap" data-copy="武康大楼">武康大楼</span> <span class="amap" data-copy="武康路">武康路</span></div>
+            <div class="tl-desc">오전 햇살이 가장 예쁘고 인파도 적음. 우캉맨션 건너편 교차로에서 인증샷 후 플라타너스 길 따라 북쪽 안푸루까지 도보 산책.</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">11:00</div>
+          <div class="tl-body">
+            <div class="tl-head">안푸루 핫플 투어 <span class="amap" data-copy="安福路">安福路</span> <span class="amap" data-copy="话梅HARMAY(安福路店)">하메이</span> <span class="amap" data-copy="13DE MARZO(安福路店)">13DE MARZO</span></div>
+            <div class="tl-desc">창고형 뷰티샵 하메이, 브랜디 멜빌(BM), 곰돌이 카페 13DE MARZO, 아폴리 이타베이커리 등 요즘 상해에서 가장 힙한 거리.</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">13:00</div>
+          <div class="tl-body">
+            <div class="tl-head">점심: 점도덕 딤섬 &amp; 밀크티 <span class="amap" data-copy="点都德(环宇荟店)">点都德(환위후이점)</span> <span class="amap" data-copy="阿嬷手作(新天地店)">아모모수작</span></div>
+            <div class="tl-desc">홍미창펀·하가우로 든든하게 식사 후 신천지 인근 아모모수작(타로 모찌 밀크티) 또는 버터풀앤크리머러스 디저트!</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">15:00</div>
+          <div class="tl-body">
+            <div class="tl-head">대한민국 임시정부 청사 → 신천지 <span class="amap" data-copy="大韩民国临时政府旧址">大韩民国临时政府旧址</span> <span class="amap" data-copy="上海新天地">上海新天地</span></div>
+            <div class="tl-desc">임시정부 청사(16:30 입장 마감 주의) 관람 후 도보 3분 신천지 석고문 거리 &amp; 12월 크리스마스 트리/마켓 구경.</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">18:30</div>
+          <div class="tl-body">
+            <div class="tl-head">징안사 야경 &amp; 저녁 훠궈 <span class="amap" data-copy="静安寺">静安寺</span> <span class="amap" data-copy="高老九火锅(南京东路店)">까오라오지우</span> <span class="amap" data-copy="海底捞火锅(南京东路店)">하이디라오</span></div>
+            <div class="tl-desc">도심 속 황금빛 징안사 야경(또는 티엔즈팡 골목) 감상 후 뜨끈한 마라+토마토 반반 훠궈로 겨울 저녁 마무리!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>상해 3박 4일 완전 초보 정복 가이드</span><span>7 / 14</span></div>
+  </section>
+
+  <!-- SLIDE 8: DAY 3 -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Day 3 · 12월 13일 (일요일) · 디즈니 제외 알짜 코스</div>
+        <h2 class="slide-title">주가각 수향마을 · 푸동 전망대 · 화이하이중루 쇼핑</h2>
+      </div>
+      <div class="slide-tag">전통 + 미래도시</div>
+    </div>
+    <div class="content">
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-time">09:30</div>
+          <div class="tl-body">
+            <div class="tl-head">주가각 고진 수향마을 반일 투어 <span class="amap" data-copy="朱家角古镇景区">朱家角古镇景区</span> <span class="amap" data-copy="放生桥">방생교</span></div>
+            <div class="tl-desc">상해의 베네치아! 시내에서 디디추싱 약 1시간(약 120~150위안) 또는 17호선. <strong>나룻배 탑승</strong>, 방생교 뷰, 강변 찻집 &amp; 쭝쯔 간식.</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">14:30</div>
+          <div class="tl-body">
+            <div class="tl-head">천안천수 또는 푸동 전망대 <span class="amap" data-copy="天安千树">天安千树</span> <span class="amap" data-copy="上海中心大厦上海之巅观光厅">상하이타워</span> <span class="amap" data-copy="东方明珠广播电视塔">동방명주</span></div>
+            <div class="tl-desc">1,000그루 나무 공중정원 '천안천수' 포토스팟 들르거나, 맑은 날이면 중국 최고층 상하이타워 118층 전망대에서 파노라마 조망!</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">17:00</div>
+          <div class="tl-body">
+            <div class="tl-head">화이하이중루 MZ 쇼핑 <span class="amap" data-copy="HAUS NOWHERE(上海淮海中路店)">HAUS NOWHERE</span> <span class="amap" data-copy="Songmont山下有松(淮海中路店)">송몽</span> <span class="amap" data-copy="TX淮海年轻力中心">TX화이하이</span></div>
+            <div class="tl-desc">젠틀몬스터·누데이크·탬버린즈 초대형 공간(HAUS NOWHERE) + 중국 인기 가방 브랜드 송몽 + MZ 편집숍 TX 화이하이 집중 공략.</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">19:30</div>
+          <div class="tl-body">
+            <div class="tl-head">저녁: 게살국수 &amp; 와이탄 루프탑 바 <span class="amap" data-copy="蟹叁宝(南京东路店)">셰싼바오</span> <span class="amap" data-copy="Flair顶层餐厅酒吧(上海浦东丽思卡尔顿酒店)">Flair 바</span></div>
+            <div class="tl-desc">겨울 제철 진한 게살 비빔면(셰싼바오) 먹고, 마지막 밤은 동방명주가 코앞에 보이는 리츠칼튼 58층 Flair 바(또는 와이탄 바)에서 칵테일 한 잔!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>상해 3박 4일 완전 초보 정복 가이드</span><span>8 / 14</span></div>
+  </section>
+
+  <!-- SLIDE 9: DAY 4 & SHOPPING -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Day 4 · 12월 14일 (월요일)</div>
+        <h2 class="slide-title">로컬 아침 · 마트 기념품 털이 · 귀국</h2>
+      </div>
+      <div class="slide-tag">기념품 완결</div>
+    </div>
+    <div class="content">
+      <div class="grid-2">
+        <div class="card accent-teal">
+          <div class="card-title">🌅 마지막 날 오전 동선</div>
+          <ul class="list" style="margin-top:4px;">
+            <li><strong>09:00 로컬 아침 식사</strong><br />
+              미슐랭 빕구르망 성젠바오 <span class="amap" data-copy="大壶春(四川中路店)">大壶春</span> 또는 호텔 근처 길거리 <strong>지엔빙(<span class="zh">煎饼</span>)</strong> + 따뜻한 또우장(<span class="zh">豆浆</span>)</li>
+            <li><strong>10:30 마트 털이 (택 1~2)</strong><br />
+              프리미엄 마트 <span class="amap" data-copy="盒马鲜生">허마센셩</span> · 가성비 <span class="amap" data-copy="ALDI奥乐齐">알디</span> · 대형 <span class="amap" data-copy="大润发">RT마트</span></li>
+            <li><strong>12:00 여유 시 카페</strong><br />
+              아시아 최대급 <span class="amap" data-copy="星巴克臻选上海烘焙工坊">스타벅스 리저브 로스터리</span> (난징시루, 상해 한정 텀블러)</li>
+            <li><strong>13:00 체크아웃 &amp; 공항 이동</strong><br />
+              출국 3시간 전 공항 도착 권장 (중국 공항 보안검색이 꼼꼼해 대기 시간이 김)</li>
+          </ul>
+        </div>
+        <div class="card accent-gold">
+          <div class="card-title">🛍️ 실패 없는 상해 기념품 TOP 6</div>
+          <ul class="list" style="margin-top:4px;">
+            <li><strong>1. 홀리랜드 반숙 치즈케이크 (<span class="zh">半熟芝士</span>)</strong><br />
+              유통기한 짧음(냉장 4~5일) → <strong>귀국 당일 구매</strong> + 보냉백 요청! <span class="amap" data-copy="好利来(上海来福士广场店)">好利来</span></li>
+            <li><strong>2. 레이즈 중국 한정판 감자칩</strong><br />
+              오이맛(<span class="zh">黄瓜味</span>), 라임맛(<span class="zh">青柠味</span>), 마라훠궈맛 등 선물용 가성비 1등</li>
+            <li><strong>3. 대백토 밀크캔디 (<span class="zh">大白兔奶糖</span>)</strong><br />
+              상해 대표 국민 캔디 (말차·와사비·티라미수 등 한정 맛 추천)</li>
+            <li><strong>4. 하이디라오 훠궈 소스 (<span class="zh">海底捞火锅底料</span>)</strong><br />
+              토마토탕·마라탕 소스 (액체류이므로 <strong>위탁 수하물</strong> 필수!)</li>
+            <li><strong>5. 차(Tea) &amp; 밀크티 티백</strong><br />
+              우롱차·자스민차 티백, 란팡위엔 밀크티 컵</li>
+            <li><strong>6. 팝마트 / 미니소 굿즈</strong><br />
+              라부부·크라이베이비·산리오 상해 한정 키링</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>상해 3박 4일 완전 초보 정복 가이드</span><span>9 / 14</span></div>
+  </section>
+
+  <!-- SLIDE 10: FOOD PART 1 -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Chapter 05 · 상해 필수 맛집 &amp; 메뉴 추천 ①</div>
+        <h2 class="slide-title">양꼬치 · 상해 본방요리 · 게살국수 (주문 치트키)</h2>
+      </div>
+      <div class="slide-tag">50개 브이로그 최다 추천</div>
+    </div>
+    <div class="content">
+      <div class="grid-3">
+        <div class="card accent-crimson">
+          <div class="card-title">🔥 헌지우이치엔 양꼬치</div>
+          <div class="card-sub"><span class="amap" data-copy="很久以前羊肉串(第一百货店)">很久以前羊肉串</span><br />냄새 0%, 한국인 만족도 부동의 1위</div>
+          <div class="menu-box">
+            <div class="menu-label">★ 필수 주문 메뉴</div>
+            <div class="menu-item">• <strong>호륜베이얼 양꼬치</strong> <span class="zh">呼伦贝尔羊肉串</span></div>
+            <div class="menu-item">• <strong>구운 식빵 (강추!)</strong> <span class="zh">烤面包片</span></div>
+            <div class="menu-item">• <strong>양념 소갈비살</strong> <span class="zh">烤牛肋条</span></div>
+            <div class="menu-item">• <strong>옥수수 꼬치</strong> <span class="zh">烤玉米粒</span></div>
+          </div>
+          <div class="card-sub" style="margin-top:auto;">💡 이마에 붙이는 쿨패치·아이스크림 무료 제공! 식사 1시간 전 원격 대기 필수.</div>
+        </div>
+        <div class="card accent-gold">
+          <div class="card-title">🍖 그랜드마더 / 라오지스</div>
+          <div class="card-sub"><span class="amap" data-copy="外婆家(南京东路店)">外婆家</span> · <span class="amap" data-copy="老吉士酒家(天平路店)">老吉士</span><br />달콤짭짤한 상해 전통 본방요리</div>
+          <div class="menu-box">
+            <div class="menu-label">★ 필수 주문 메뉴</div>
+            <div class="menu-item">• <strong>동파육 (홍샤오러우)</strong> <span class="zh">外婆红烧肉</span></div>
+            <div class="menu-item">• <strong>마파두부 (3위안 가성비)</strong> <span class="zh">麻婆豆腐</span></div>
+            <div class="menu-item">• <strong>마늘 당면 새우찜</strong> <span class="zh">蒜蓉粉丝虾</span></div>
+            <div class="menu-item">• <strong>게살 두부</strong> <span class="zh">蟹粉豆腐</span></div>
+          </div>
+          <div class="card-sub" style="margin-top:auto;">💡 향신료가 거의 없어 부모님·중국 초보자 누구나 호불호 없이 즐길 수 있음.</div>
+        </div>
+        <div class="card accent-teal">
+          <div class="card-title">🦀 셰싼바오 게살국수</div>
+          <div class="card-sub"><span class="amap" data-copy="蟹叁宝(南京东路店)">蟹叁宝</span><br />겨울 제철 상해 털게의 진한 풍미</div>
+          <div class="menu-box">
+            <div class="menu-label">★ 필수 주문 메뉴</div>
+            <div class="menu-item">• <strong>게살 황금 비빔면</strong> <span class="zh">蟹黄金捞面</span></div>
+            <div class="menu-item">• <strong>게살 황금 덮밥</strong> <span class="zh">蟹黄金捞饭</span></div>
+            <div class="menu-item">• <strong>취해(간장게장풍 새우)</strong> <span class="zh">花雕熟醉虾</span></div>
+            <div class="menu-item">• <strong>게살 샤오롱바오</strong> <span class="zh">蟹粉小笼包</span></div>
+          </div>
+          <div class="card-sub" style="margin-top:auto;">💡 테이블 위 <strong>생강 식초(<span class="zh">蟹醋</span>)</strong>를 살짝 뿌려 비비면 느끼함이 싹 잡힙니다!</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>상해 3박 4일 완전 초보 정복 가이드</span><span>10 / 14</span></div>
+  </section>
+
+  <!-- SLIDE 11: FOOD PART 2 -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Chapter 05 · 상해 필수 맛집 &amp; 메뉴 추천 ②</div>
+        <h2 class="slide-title">딤섬 · 성젠바오 · 훠궈 (실패 없는 주문법)</h2>
+      </div>
+      <div class="slide-tag">로컬 &amp; 호불호 제로</div>
+    </div>
+    <div class="content">
+      <div class="grid-3">
+        <div class="card accent-gold">
+          <div class="card-title">🥟 점도덕 (뎬두더)</div>
+          <div class="card-sub"><span class="amap" data-copy="点都德(环宇荟店)">点都德</span><br />광둥식 딤섬의 교과서 (신천지 인근)</div>
+          <div class="menu-box">
+            <div class="menu-label">★ 필수 주문 메뉴</div>
+            <div class="menu-item">• <strong>홍미창펀 (바삭+쫀득 1위!)</strong> <span class="zh">金莎海虾红米肠</span></div>
+            <div class="menu-item">• <strong>통새우 하가우</strong> <span class="zh">招牌虾饺皇</span></div>
+            <div class="menu-item">• <strong>게알 샤오마이</strong> <span class="zh">蟹籽烧卖</span></div>
+            <div class="menu-item">• <strong>에그타르트</strong> <span class="zh">蛋挞</span></div>
+          </div>
+          <div class="card-sub" style="margin-top:auto;">💡 자리에 앉으면 차(보이차/국화차)를 먼저 고르고 QR로 딤섬을 주문합니다.</div>
+        </div>
+        <div class="card accent-teal">
+          <div class="card-title">🥯 양스덤플링 / 따후춘</div>
+          <div class="card-sub"><span class="amap" data-copy="小杨生煎">小杨生煎</span> · <span class="amap" data-copy="大壶春(四川中路店)">大壶春</span><br />바닥은 바삭, 속은 육즙 폭발 성젠바오</div>
+          <div class="menu-box">
+            <div class="menu-label">★ 필수 주문 메뉴</div>
+            <div class="menu-item">• <strong>오리지널 돼지고기 성젠</strong> <span class="zh">鲜肉生煎</span></div>
+            <div class="menu-item">• <strong>통새우 성젠바오</strong> <span class="zh">大虾生煎</span></div>
+            <div class="menu-item">• <strong>소고기 당면국 (짝꿍!)</strong> <span class="zh">咖喱牛肉粉丝汤</span></div>
+          </div>
+          <div class="card-sub" style="margin-top:auto;">🔥 <strong>화상 주의</strong>: 절대 한입에 넣지 말고, 젓가락으로 구멍을 내 육즙을 먼저 호로록 마신 뒤 드세요!</div>
+        </div>
+        <div class="card accent-crimson">
+          <div class="card-title">🍲 까오라오지우 / 하이디라오</div>
+          <div class="card-sub"><span class="amap" data-copy="高老九火锅(南京东路店)">高老九</span> · <span class="amap" data-copy="海底捞火锅(南京东路店)">海底捞</span><br />겨울 상해 밤에 빠질 수 없는 훠궈</div>
+          <div class="menu-box">
+            <div class="menu-label">★ 추천 육수 &amp; 토핑</div>
+            <div class="menu-item">• <strong>반반탕</strong> <span class="zh">鸳鸯锅</span> (마라 덜맵게 <span class="zh">微辣</span> + 토마토탕 <span class="zh">番茄锅</span>)</div>
+            <div class="menu-item">• <strong>수제 새우완자</strong> <span class="zh">招牌虾滑</span></div>
+            <div class="menu-item">• <strong>우삼겹 / 양고기</strong> <span class="zh">肥牛卷 / 羊肉卷</span></div>
+            <div class="menu-item">• <strong>튀긴 두부피</strong> <span class="zh">响铃卷</span> (3초만 담그기!)</div>
+          </div>
+          <div class="card-sub" style="margin-top:auto;">💡 소스는 참기름+다진마늘+파+굴소스+땅콩소스 조합이 한국인 입맛에 딱!</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>상해 3박 4일 완전 초보 정복 가이드</span><span>11 / 14</span></div>
+  </section>
+
+  <!-- SLIDE 12: MILK TEA & DESSERT -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Chapter 06 · 상해 카페 &amp; 디저트</div>
+        <h2 class="slide-title">1일 1밀크티 &amp; 베이커리 완전 정복</h2>
+      </div>
+      <div class="slide-tag">당도 조절 필수</div>
+    </div>
+    <div class="content">
+      <div class="grid-4">
+        <div class="card accent-teal">
+          <div class="card-title">🧋 패왕차희 (CHAGEE)</div>
+          <div class="card-sub"><span class="amap" data-copy="霸王茶姬">霸王茶姬</span><br />향긋한 프리미엄 티 라떼 1위</div>
+          <div class="menu-box">
+            <div class="menu-label">★ 대표 메뉴</div>
+            <div class="menu-item"><strong>백아절현</strong> <span class="zh">伯牙绝弦</span><br />(자스민 녹차 밀크티, 깔끔함 끝판왕)</div>
+            <div class="menu-item"><strong>화전오룡</strong> <span class="zh">花田乌龙</span><br />(복숭아 우롱 밀크티)</div>
+          </div>
+        </div>
+        <div class="card accent-crimson">
+          <div class="card-title">🍇 헤이티 (HEYTEA)</div>
+          <div class="card-sub"><span class="amap" data-copy="喜茶">喜茶</span><br />과일+치즈폼 음료의 원조</div>
+          <div class="menu-box">
+            <div class="menu-label">★ 대표 메뉴</div>
+            <div class="menu-item"><strong>치즈 포도티</strong> <span class="zh">多肉葡萄</span><br />(포도 과육 + 짭짤한 치즈폼)</div>
+            <div class="menu-item"><strong>흑당 보바 밀크</strong> <span class="zh">烤黑糖波波牛乳</span></div>
+          </div>
+        </div>
+        <div class="card accent-gold">
+          <div class="card-title">🍠 아모모수작</div>
+          <div class="card-sub"><span class="amap" data-copy="阿嬷手作(新天地店)">阿嬷手作</span><br />요즘 상해 웨이팅 1등 밀크티</div>
+          <div class="menu-box">
+            <div class="menu-label">★ 대표 메뉴</div>
+            <div class="menu-item"><strong>타로 모찌 밀크티</strong> <span class="zh">打·米麻薯</span><br />(쫀득한 쌀 모찌 + 고소한 타로)</div>
+            <div class="menu-item">💡 위챗 미니앱으로 미리 주문 후 픽업 추천!</div>
+          </div>
+        </div>
+        <div class="card accent-navy">
+          <div class="card-title">🥐 베이커리 TOP 3</div>
+          <div class="card-sub">선물용 &amp; 브런치 필수 코스</div>
+          <div class="menu-box">
+            <div class="menu-label">★ 대표 메뉴</div>
+            <div class="menu-item">• <strong>홀리랜드</strong>: 반숙 치즈케이크 <span class="zh">半熟芝士</span></div>
+            <div class="menu-item">• <strong>버터풀&amp;크리머러스</strong>: 웰링턴·크루아상</div>
+            <div class="menu-item">• <strong>아폴리 이타베이커리</strong>: 포카치아·피스타치오 빵</div>
+          </div>
+        </div>
+      </div>
+      <div class="banner teal">
+        🗣️ <strong>밀크티 주문 중국어 치트키</strong>: 한국인 입맛에는 기본 당도가 꽤 답니다! 주문 시 <strong>덜 달게 = <span class="zh">少糖(샤오탕)</span> 또는 <span class="zh">三分糖(30%)</span></strong>, <strong>얼음 적게 = <span class="zh">少冰(샤오빙)</span></strong> / <strong>따뜻하게 = <span class="zh">热(러)</span></strong>를 선택하세요!
+      </div>
+    </div>
+    <div class="slide-footer"><span>상해 3박 4일 완전 초보 정복 가이드</span><span>12 / 14</span></div>
+  </section>
+
+  <!-- SLIDE 13: MISTAKES TO AVOID -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Chapter 07 · 브이로그 50편에서 뽑은 주의사항</div>
+        <h2 class="slide-title">중국 여행 완전 초보가 가장 많이 하는 실수 TOP 5</h2>
+      </div>
+      <div class="slide-tag">이것만 피해도 성공</div>
+    </div>
+    <div class="content">
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-time" style="background:var(--crimson);">실수 01</div>
+          <div class="tl-body">
+            <div class="tl-head">공항·와이탄에서 호객 택시 탑승 → 바가지 요금</div>
+            <div class="tl-desc">말 걸어오는 택시/사설 기사는 무조건 거절! <strong>알리페이 → DiDi 미니앱</strong>으로만 호출하고 차량 번호판 확인 후 탑승.</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time" style="background:var(--crimson);">실수 02</div>
+          <div class="tl-body">
+            <div class="tl-head">인기 맛집 현장 방문 → 2시간 이상 웨이팅 폭발</div>
+            <div class="tl-desc">헌지우이치엔·점도덕·하이디라오는 저녁 피크에 대기가 깁니다. <strong>식사 1시간 전 원격 대기</strong>하거나 17시 이전 이른 저녁 추천.</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time" style="background:var(--crimson);">실수 03</div>
+          <div class="tl-body">
+            <div class="tl-head">보조배터리 용량·CCC 인증 미확인 → 공항 압수</div>
+            <div class="tl-desc">중국 공항은 보조배터리 검사가 매우 엄격합니다. <strong>기내 반입 필수 + 용량 표기 선명 + CCC 인증 마크</strong> 있는 제품 권장.</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time" style="background:var(--crimson);">실수 04</div>
+          <div class="tl-body">
+            <div class="tl-head">와이탄 22시 소등 시간 놓침 &amp; 강바람 방심</div>
+            <div class="tl-desc">와이탄·푸동 조명은 <strong>밤 10시면 칼같이 꺼집니다</strong>(예원은 21:30~22:00). 18~20시 사이에 핫팩 챙겨서 여유 있게 감상하세요!</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time" style="background:var(--crimson);">실수 05</div>
+          <div class="tl-body">
+            <div class="tl-head">출국 전 앱 인증 미완료 &amp; 구글맵 의존</div>
+            <div class="tl-desc">현지 도착 후 문자 인증이 막히면 결제 불가! <strong>한국에서 알리페이·위챗 카드 인증 + 고덕지도 즐겨찾기</strong>를 미리 끝내두세요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>상해 3박 4일 완전 초보 정복 가이드</span><span>13 / 14</span></div>
+  </section>
+
+  <!-- SLIDE 14: FINAL CHECKLIST -->
+  <section class="slide cover">
+    <div>
+      <div class="cover-badge">✅ FINAL CHECKLIST · 2026.12.11 – 12.14 SHANGHAI</div>
+      <h1 style="font-size:44px; margin-top:18px;">출발 전날 밤, 딱 <span>6가지</span>만 확인하세요</h1>
+      <div class="grid-2" style="margin-top:24px; gap:18px;">
+        <div style="background:rgba(255,255,255,0.09); border:1px solid rgba(255,255,255,0.18); border-radius:16px; padding:22px 26px;">
+          <div style="font-size:19px; font-weight:800; color:#F6D58E; margin-bottom:12px;">🧳 필수 준비 최종 점검</div>
+          <ul class="list" style="color:#FFF; font-size:15.5px; gap:10px;">
+            <li>여권 + 항공권/호텔 영문 바우처 (오프라인 캡처)</li>
+            <li>알리페이·위챗 카드 2장 연동 + 상하이 지하철 QR 활성화</li>
+            <li>홍콩/마카오 경유 eSIM 설치 (VPN 불필요 확인)</li>
+            <li>고덕지도(Amap)에 Day 1~4 핵심 스팟 별표(收藏) 저장</li>
+            <li>겨울 외투·목도리·핫팩 + CCC 인증 보조배터리</li>
+            <li>파파고 중국어 오프라인 번역팩 다운로드</li>
+          </ul>
+        </div>
+        <div style="background:rgba(255,255,255,0.09); border:1px solid rgba(255,255,255,0.18); border-radius:16px; padding:22px 26px;">
+          <div style="font-size:19px; font-weight:800; color:#F6D58E; margin-bottom:12px;">🎬 가이드 영상 추천 핵심 컷</div>
+          <ul class="list" style="color:#FFF; font-size:15.5px; gap:10px;">
+            <li><strong>오프닝 훅</strong>: 예원 17:30 점등 타임랩스 + 와이탄 야경</li>
+            <li><strong>실용 인서트</strong>: 알리페이 지하철 QR 태그 · DiDi 호출 화면</li>
+            <li><strong>먹방 클로즈업</strong>: 양꼬치 자동 그릴 · 성젠바오 육즙 · 게살국수</li>
+            <li><strong>12월 감성</strong>: 우캉맨션 오전 산책 · 신천지 크리스마스 트리</li>
+            <li><strong>수향마을 대비</strong>: 주가각 나룻배 vs 푸동 초고층 스카이라인</li>
+            <li><strong>엔딩 하울</strong>: 허마센셩·홀리랜드 마트 기념품 TOP 6</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="cover-footer">
+      <div>🎉 즐겁고 안전한 12월 상해 여행 &amp; 멋진 가이드 영상 제작을 응원합니다!</div>
+      <div>14 / 14 · SHANGHAI GUIDE</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- Navigation Controls -->
+<div id="controls">
+  <button id="prevBtn" title="이전 슬라이드 (←)">◀</button>
+  <span id="counter">1 / 14</span>
+  <button id="nextBtn" title="다음 슬라이드 (→)">▶</button>
+  <button id="gridBtn" title="전체 보기 (G)">전체</button>
+  <button id="fsBtn" title="전체 화면 (F)">전체화면</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const deck = document.getElementById('deck');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress-bar');
+  const toast = document.getElementById('toast');
+  let current = 0;
+
+  function showSlide(idx) {
+    current = (idx + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counter.textContent = `${current + 1} / ${slides.length}`;
+    progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+  }
+
+  function resizeDeck() {
+    if (document.body.classList.contains('overview')) return;
+    const scaleX = (window.innerWidth - 40) / 1280;
+    const scaleY = (window.innerHeight - 40) / 720;
+    const scale = Math.min(scaleX, scaleY, 1.35);
+    deck.style.transform = `scale(${scale})`;
+  }
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+  }
+
+  // Click to copy Amap Chinese search names
+  document.querySelectorAll('.amap').forEach(el => {
+    el.title = '클릭하면 고덕지도(Amap) 검색어가 복사됩니다';
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const text = el.getAttribute('data-copy') || el.textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`📍 Amap 검색어 복사됨: ${text}`);
+      }).catch(() => {
+        showToast(`검색어: ${text}`);
+      });
+    });
+  });
+
+  // Overview click to jump
+  slides.forEach((s, i) => {
+    s.addEventListener('click', () => {
+      if (document.body.classList.contains('overview')) {
+        document.body.classList.remove('overview');
+        showSlide(i);
+        resizeDeck();
+      }
+    });
+  });
+
+  document.getElementById('prevBtn').onclick = () => showSlide(current - 1);
+  document.getElementById('nextBtn').onclick = () => showSlide(current + 1);
+  document.getElementById('gridBtn').onclick = () => {
+    document.body.classList.toggle('overview');
+    if (!document.body.classList.contains('overview')) resizeDeck();
+  };
+  document.getElementById('fsBtn').onclick = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  };
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      if (!document.body.classList.contains('overview')) { e.preventDefault(); showSlide(current + 1); }
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      if (!document.body.classList.contains('overview')) { e.preventDefault(); showSlide(current - 1); }
+    } else if (e.key.toLowerCase() === 'g') {
+      document.body.classList.toggle('overview');
+      if (!document.body.classList.contains('overview')) resizeDeck();
+    } else if (e.key.toLowerCase() === 'f') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    } else if (e.key === 'Escape' && document.body.classList.contains('overview')) {
+      document.body.classList.remove('overview');
+      resizeDeck();
+    }
+  });
+
+  window.addEventListener('resize', resizeDeck);
+  showSlide(0);
+  resizeDeck();
+</script>
+</body>
+</html>
